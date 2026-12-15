@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-kir
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kiribatimarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-kir")
+  (:iri-base "https://itonami.cloud/ns/kiribati-market-entry-compliance#")
+
+  (class :kiribati-market-entry-compliance/ProcurementTender
+    (:extends [:kotoba/Resource])
+    (:implements [:kiribati-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kiribati-market-entry-compliance/tenderId)
+    (:required [:kiribati-market-entry-compliance/tenderId :kiribati-market-entry-compliance/tenderTitle :kiribati-market-entry-compliance/thresholdTier :kiribati-market-entry-compliance/estimatedValueAud :kiribati-market-entry-compliance/publicationDate :kiribati-market-entry-compliance/awardBoardRequired :kiribati-market-entry-compliance/phaseId])
+    (:invariant "thresholdTier must be one of VLVP, LVP, MVP, or HVP; estimatedValueAud must fall within the corresponding tier range.")
+    (:meaning "Classification of tender value against the four-tier AUD ladder defined in the Public Procurement Manual 2020."))
+
+  (class :kiribati-market-entry-compliance/BusinessRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:kiribati-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kiribati-market-entry-compliance/registrationId)
+    (:required [:kiribati-market-entry-compliance/registrationId :kiribati-market-entry-compliance/entityName :kiribati-market-entry-compliance/registrationDate :kiribati-market-entry-compliance/taxIdentificationNumber :kiribati-market-entry-compliance/foreignOwnershipPercent :kiribati-market-entry-compliance/isActive :kiribati-market-entry-compliance/tenderId])
+    (:invariant "activityCategory must be exactly one of Reserved, Restricted, or Prohibited; approvalGranted must be false when activityCategory is Prohibit")
+    (:meaning "Enumeration of activity categories under the Foreign Investment Act 2018."))
+
+  (class :kiribati-market-entry-compliance/ForeignInvestmentScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:kiribati-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kiribati-market-entry-compliance/screeningId)
+    (:required [:kiribati-market-entry-compliance/screeningId :kiribati-market-entry-compliance/activityCategory :kiribati-market-entry-compliance/investorJurisdiction :kiribati-market-entry-compliance/screeningDate :kiribati-market-entry-compliance/approvalGranted :kiribati-market-entry-compliance/registrationId :kiribati-market-entry-compliance/referenceId])
+    (:invariant "sequenceOrder values must be unique and contiguous starting from 1; isCompleted must be false for any phase with a higher sequenceOrder.")
+    (:meaning "Ordered progression of statutory gates in the market-entry workflow."))
+
+  (class :kiribati-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:kiribati-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kiribati-market-entry-compliance/phaseId)
+    (:required [:kiribati-market-entry-compliance/phaseId :kiribati-market-entry-compliance/phaseName :kiribati-market-entry-compliance/sequenceOrder :kiribati-market-entry-compliance/isCompleted :kiribati-market-entry-compliance/completedAt :kiribati-market-entry-compliance/entryId])
+    (:invariant "immutable must be true for all AuditLedgerEntry instances; recordedAt must never be null or future-dated.")
+    (:meaning "Append-only guarantee for the DatomicStore-backed audit trail."))
+
+  (class :kiribati-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:kiribati-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kiribati-market-entry-compliance/entryId)
+    (:required [:kiribati-market-entry-compliance/entryId :kiribati-market-entry-compliance/actionDescription :kiribati-market-entry-compliance/governorDecision :kiribati-market-entry-compliance/recordedAt :kiribati-market-entry-compliance/immutable])
+    (:invariant "isVerified must be true before any StatuteReference is used as a grounding fact in a CompliancePhase or ForeignInvestmentScreening.")
+    (:meaning "Grounding of compliance logic in verified Kiribati legal instruments."))
+
+  (class :kiribati-market-entry-compliance/StatuteReference
+    (:extends [:kotoba/Resource])
+    (:implements [:kiribati-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kiribati-market-entry-compliance/referenceId)
+    (:required [:kiribati-market-entry-compliance/referenceId :kiribati-market-entry-compliance/statuteName :kiribati-market-entry-compliance/sectionNumber :kiribati-market-entry-compliance/effectiveDate :kiribati-market-entry-compliance/isVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A citation to a Kiribati statute, regulation, or manual section used as grounding fact in the compliance actor."))
+
+  (relation :kiribati-market-entry-compliance/tenderRequiresRegistration
+    (:from :kiribati-market-entry-compliance/ProcurementTender)
+    (:to :kiribati-market-entry-compliance/BusinessRegistration)
+    (:foreign-key :kiribati-market-entry-compliance/tenderId))
+
+  (relation :kiribati-market-entry-compliance/registrationSubjectToScreening
+    (:from :kiribati-market-entry-compliance/BusinessRegistration)
+    (:to :kiribati-market-entry-compliance/ForeignInvestmentScreening)
+    (:foreign-key :kiribati-market-entry-compliance/registrationId))
+
+  (relation :kiribati-market-entry-compliance/phaseTracksTender
+    (:from :kiribati-market-entry-compliance/CompliancePhase)
+    (:to :kiribati-market-entry-compliance/ProcurementTender)
+    (:foreign-key :kiribati-market-entry-compliance/phaseId))
+
+  (relation :kiribati-market-entry-compliance/ledgerRecordsPhase
+    (:from :kiribati-market-entry-compliance/AuditLedgerEntry)
+    (:to :kiribati-market-entry-compliance/CompliancePhase)
+    (:foreign-key :kiribati-market-entry-compliance/entryId))
+
+  (relation :kiribati-market-entry-compliance/statuteGroundsScreening
+    (:from :kiribati-market-entry-compliance/StatuteReference)
+    (:to :kiribati-market-entry-compliance/ForeignInvestmentScreening)
+    (:foreign-key :kiribati-market-entry-compliance/referenceId))
+
+  (action :kiribati-market-entry-compliance/publish-tender-notice
+    (:target :kiribati-market-entry-compliance/ProcurementTender)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new procurement tender notice, classifying it by AUD threshold tier and determining whether a Central Contract Award Board is required under s.17."))
+
+  (action :kiribati-market-entry-compliance/register-business-entity
+    (:target :kiribati-market-entry-compliance/BusinessRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new business entity with MTCIC under the Companies Ordinance Cap10A and assigns a Tax Division TIN."))
+
+  (action :kiribati-market-entry-compliance/conduct-foreign-investment-screen
+    (:target :kiribati-market-entry-compliance/ForeignInvestmentScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a screening under the Foreign Investment Act 2018 to classify a proposed activity as Reserved, Restricted, or Prohibited."))
+
+  (action :kiribati-market-entry-compliance/advance-compliance-phase
+    (:target :kiribati-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks the current compliance phase as completed and advances the workflow to the next statutory gate."))
+
+  (action :kiribati-market-entry-compliance/append-audit-ledger-entry
+    (:target :kiribati-market-entry-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the DatomicStore-backed audit ledger recording a governor decision or state transition."))
+
+  (action :kiribati-market-entry-compliance/verify-statute-citation
+    (:target :kiribati-market-entry-compliance/StatuteReference)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies a statute or manual citation against the Kiribati dossier to confirm accuracy and currency."))
+
+)
