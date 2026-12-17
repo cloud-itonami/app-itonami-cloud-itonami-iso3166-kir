@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace conductForeignInvestmentScreen {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activityCategory: {
-      displayName: 'ActivityCategory';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    approvalGranted: {
-      displayName: 'ApprovalGranted';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,34 +59,34 @@ export namespace conductForeignInvestmentScreen {
       nullable: false;
       type: 'string';
     };
-    investorJurisdiction: {
-      displayName: 'InvestorJurisdiction';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    referenceId: {
-      displayName: 'ReferenceId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    registrationId: {
-      displayName: 'RegistrationId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    screeningDate: {
-      displayName: 'ScreeningDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    screeningId: {
-      displayName: 'ScreeningId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +104,16 @@ export namespace conductForeignInvestmentScreen {
   };
 
   /**
-   * Initiates a screening under the Foreign Investment Act 2018 to classify a proposed activity as Reserved, Restricted, or Prohibited.
+   * Deterministically register a ISO3166-KIR concept node from the official codebook.
    */
   export interface Params {
-    readonly activityCategory: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly approvalGranted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +123,15 @@ export namespace conductForeignInvestmentScreen {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly investorJurisdiction: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly referenceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly screeningDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly screeningId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace conductForeignInvestmentScreen {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a screening under the Foreign Investment Act 2018 to classify a proposed activity as Reserved, Restricted, or Prohibited.
+     * Deterministically register a ISO3166-KIR concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: conductForeignInvestmentScreen.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<conductForeignInvestmentScreen.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Initiates a screening under the Foreign Investment Act 2018 to classify a proposed activity as Reserved, Restricted, or Prohibited.
+ * Deterministically register a ISO3166-KIR concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} activityCategory
- * @param {ActionParam.PrimitiveType<"boolean">} [approvalGranted]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} investorJurisdiction
- * @param {ActionParam.PrimitiveType<"string">} [referenceId]
- * @param {ActionParam.PrimitiveType<"string">} [registrationId]
- * @param {ActionParam.PrimitiveType<"timestamp">} screeningDate
- * @param {ActionParam.PrimitiveType<"string">} screeningId
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface conductForeignInvestmentScreen extends ActionDefinition<conductForeignInvestmentScreen.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'conductForeignInvestmentScreen';
-    description: 'Initiates a screening under the Foreign Investment Act 2018 to classify a proposed activity as Reserved, Restricted, or Prohibited.';
-    displayName: 'Conduct Foreign Investment Screen';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-KIR concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ForeignInvestmentScreening: {
+      Iso3166KirConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: conductForeignInvestmentScreen.ParamsDefinition;
-    rid: 'ri.action.conduct-foreign-investment-screen';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'conduct-foreign-investment-screen';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: conductForeignInvestmentScreen.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'conductForeignInvestmentScreen';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'conduct-foreign-investment-screen';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const conductForeignInvestmentScreen: conductForeignInvestmentScreen = {
-  apiName: 'conductForeignInvestmentScreen',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'conduct-foreign-investment-screen',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

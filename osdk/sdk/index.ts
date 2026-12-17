@@ -1,23 +1,16 @@
-export {
-  advanceCompliancePhase,
-  appendAuditLedgerEntry,
-  conductForeignInvestmentScreen,
-  publishTenderNotice,
-  registerBusinessEntity,
-  verifyStatuteCitation,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  BusinessRegistration,
-  CompliancePhase,
-  ForeignInvestmentScreening,
-  ProcurementTender,
-  StatuteReference,
+  RepositoryAnchor,
+  Iso3166KirConceptNode,
+  Iso3166KirCrosswalkEdge,
+  Iso3166KirReceipt,
+  Iso3166KirSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

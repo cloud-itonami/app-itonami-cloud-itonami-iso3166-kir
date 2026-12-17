@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BusinessRegistration } from './BusinessRegistration.js';
-import type { StatuteReference } from './StatuteReference.js';
+import type { Iso3166KirConceptNode } from './Iso3166KirConceptNode.js';
+import type { Iso3166KirReceipt } from './Iso3166KirReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ForeignInvestmentScreening {
+export namespace Iso3166KirSchemeEntry {
   export type PropertyKeys =
-    | 'activityCategory'
-    | 'approvalGranted'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'investorJurisdiction'
-    | 'referenceId'
-    | 'registrationId'
-    | 'screeningDate'
-    | 'screeningId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly registration: $SingleLinkAccessor<BusinessRegistration>;
-    readonly screening: $SingleLinkAccessor<StatuteReference>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166KirConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166KirReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityCategory'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly activityCategory: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalGranted'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalGranted: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +88,33 @@ export namespace ForeignInvestmentScreening {
     /**
      *   property status: active
      *
-     *   display name: 'InvestorJurisdiction'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly investorJurisdiction: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferenceId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly referenceId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'RevisionLabel'
      */
-    readonly registrationId: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningDate'
+     *   display name: 'SchemeCode'
      */
-    readonly screeningDate: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly screeningId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace ForeignInvestmentScreening {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ForeignInvestmentScreening, ForeignInvestmentScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166KirSchemeEntry, Iso3166KirSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ForeignInvestmentScreening.Props = keyof ForeignInvestmentScreening.Props,
-  > = $Osdk.Instance<ForeignInvestmentScreening, OPTIONS, K>;
+    K extends keyof Iso3166KirSchemeEntry.Props = keyof Iso3166KirSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166KirSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ForeignInvestmentScreening.Props = keyof ForeignInvestmentScreening.Props,
+    K extends keyof Iso3166KirSchemeEntry.Props = keyof Iso3166KirSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ForeignInvestmentScreening extends $ObjectTypeDefinition {
+export interface Iso3166KirSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ForeignInvestmentScreening';
-  primaryKeyApiName: 'screeningId';
+  apiName: 'Iso3166KirSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ForeignInvestmentScreening.ObjectSet;
-    props: ForeignInvestmentScreening.Props;
-    linksType: ForeignInvestmentScreening.Links;
-    strictProps: ForeignInvestmentScreening.StrictProps;
-    requiredProps: 'screeningId';
-    apiName: 'ForeignInvestmentScreening';
-    description: 'A screening record for a foreign investor under the Foreign Investment Act 2018, classifying activity as Reserved, Restricted, or Prohibited.';
-    displayName: 'Foreign Investment Screening';
+    objectSet: Iso3166KirSchemeEntry.ObjectSet;
+    props: Iso3166KirSchemeEntry.Props;
+    linksType: Iso3166KirSchemeEntry.Links;
+    strictProps: Iso3166KirSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166KirSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-KIR).';
+    displayName: 'ISO3166-KIR Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +166,39 @@ export interface ForeignInvestmentScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registration: $ObjectMetadata.Link<BusinessRegistration, false>;
-      screening: $ObjectMetadata.Link<StatuteReference, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166KirConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166KirReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'screeningId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityCategory'
+       *   display name: 'CanonicalParentScheme'
        */
-      activityCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalGranted'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +226,33 @@ export interface ForeignInvestmentScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvestorJurisdiction'
+       *   display name: 'OntologyVerificationState'
        */
-      investorJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferenceId'
+       *   display name: 'RepositoryAnchorId'
        */
-      referenceId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'RevisionLabel'
        */
-      registrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningDate'
+       *   display name: 'SchemeCode'
        */
-      screeningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningId'
+       *   display name: 'SchemeEntryId'
        */
-      screeningId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface ForeignInvestmentScreening extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ForeignInvestmentScreening';
+    rid: 'ri.Iso3166KirSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'screeningId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ForeignInvestmentScreening = {
+export const Iso3166KirSchemeEntry = {
   type: 'object',
-  apiName: 'ForeignInvestmentScreening',
+  apiName: 'Iso3166KirSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'screeningId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ForeignInvestmentScreening',
+    rid: 'ri.Iso3166KirSchemeEntry',
   },
-} satisfies ForeignInvestmentScreening & { internalDoNotUseMetadata: { rid: string } } as ForeignInvestmentScreening;
+} satisfies Iso3166KirSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166KirSchemeEntry;
